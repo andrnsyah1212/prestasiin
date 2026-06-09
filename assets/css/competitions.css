@@ -1,0 +1,874 @@
+/* ═══════════════════════════════════════════════════
+   competitions.css
+   Halaman Mahasiswa → Competitions
+   Extends dashboard_mahasiswa.css
+════════════════════════════════════════════════════ */
+
+/* ── Override: 2-column shell (no right sidebar) ── */
+.dashboard-shell {
+    grid-template-columns: 224px minmax(0, 1fr);
+}
+
+/* ── Breadcrumb in topbar ── */
+.topbar h1 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.breadcrumb-link {
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 14px;
+    transition: color 0.15s;
+}
+.breadcrumb-link:hover {
+    color: var(--blue);
+}
+
+.breadcrumb-sep {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 400;
+}
+
+/* ── Page header ── */
+.page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-top: 8px;
+}
+
+.page-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 6px;
+}
+
+.page-sub {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 540px;
+}
+
+/* "+ Daftarkan Anda" button override */
+.page-header .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    height: 38px;
+    padding: 0 20px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+
+.btn-icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+/* ── Tabs ── */
+.comp-tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid var(--line);
+    margin-bottom: 20px;
+}
+
+.comp-tab {
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition:
+        color 0.18s,
+        border-color 0.18s;
+    white-space: nowrap;
+}
+
+.comp-tab:hover {
+    color: var(--blue);
+}
+
+.comp-tab.active {
+    color: var(--blue);
+    border-bottom-color: var(--blue);
+    font-weight: 700;
+}
+
+/* ── Filter bar ── */
+.filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.filter-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 180px;
+    height: 38px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #fff;
+    transition:
+        border-color 0.18s,
+        box-shadow 0.18s;
+}
+
+.filter-search:focus-within {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(31, 115, 201, 0.1);
+}
+
+.filter-icon {
+    width: 15px;
+    height: 15px;
+    color: var(--muted);
+    flex-shrink: 0;
+}
+
+.filter-search input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 12px;
+    color: var(--ink);
+    background: transparent;
+}
+
+.filter-search input::placeholder {
+    color: #aab4c2;
+}
+
+/* Select dropdowns */
+.filter-select {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.filter-select select {
+    appearance: none;
+    height: 38px;
+    padding: 0 32px 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.18s;
+    outline: none;
+}
+
+.filter-select select:focus {
+    border-color: var(--blue);
+}
+
+.select-arrow {
+    position: absolute;
+    right: 10px;
+    width: 13px;
+    height: 13px;
+    color: var(--muted);
+    pointer-events: none;
+}
+
+/* View toggle grid/list */
+.view-toggle {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.view-btn {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--muted);
+    cursor: pointer;
+    transition:
+        background 0.15s,
+        color 0.15s,
+        border-color 0.15s;
+}
+
+.view-btn:hover {
+    background: var(--blue-soft);
+    color: var(--blue);
+}
+
+.view-btn.active {
+    background: var(--blue);
+    color: #fff;
+    border-color: var(--blue);
+}
+
+.view-icon {
+    width: 16px;
+    height: 16px;
+}
+
+/* ── Section wrapper ── */
+.comp-section {
+    margin-bottom: 32px;
+}
+
+.comp-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 14px;
+}
+
+.section-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--blue);
+}
+
+/* ══════════════════════════════════════
+   ACTIVE COMP CARDS  (Sedang Kamu Ikuti)
+══════════════════════════════════════ */
+.active-comp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.active-comp-card {
+    background: #fff;
+    border: 1px solid #e0eaf6;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 2px 12px rgba(31, 115, 201, 0.06);
+    transition:
+        box-shadow 0.2s,
+        transform 0.2s;
+    position: relative;
+}
+
+.active-comp-card:hover {
+    box-shadow: 0 8px 24px rgba(31, 115, 201, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Top row: pill + more button */
+.ac-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+/* Status pills */
+.pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.pill-deadline {
+    background: #fde8e8;
+    color: #c0392b;
+}
+.pill-active {
+    background: #dbeafe;
+    color: #1558c0;
+}
+.pill-done {
+    background: #dcfce7;
+    color: #14532d;
+}
+
+/* More-options wrapper */
+.ac-more-wrap {
+    position: relative;
+}
+
+.icon-button.sm {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    transition:
+        background 0.15s,
+        border-color 0.15s;
+}
+.icon-button.sm:hover {
+    background: var(--blue-soft);
+    border-color: var(--line);
+}
+
+.more-icon {
+    width: 16px;
+    height: 16px;
+    color: var(--muted);
+}
+
+/* Dropdown */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    min-width: 150px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    z-index: 50;
+    overflow: hidden;
+}
+
+.dropdown-menu.open {
+    display: block;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink);
+    transition: background 0.15s;
+}
+
+.dropdown-menu a:hover {
+    background: var(--blue-soft);
+    color: var(--blue);
+}
+.dropdown-menu a.text-danger {
+    color: var(--red);
+}
+.dropdown-menu a.text-danger:hover {
+    background: #fff0f0;
+}
+
+/* Card content */
+.ac-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 5px;
+}
+
+.ac-cat {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 14px;
+}
+
+/* Progress */
+.progress-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.progress-row span {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.pct {
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.pct.red {
+    color: var(--red);
+}
+.pct.blue {
+    color: var(--blue);
+}
+
+.progress-track {
+    height: 6px;
+    background: #edf2f7;
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.4s ease;
+}
+
+.progress-fill.red {
+    background: var(--red);
+}
+.progress-fill.blue {
+    background: var(--blue);
+}
+.progress-fill.green {
+    background: var(--green);
+}
+
+/* ══════════════════════════════════════
+   SEMUA LOMBA CARDS  (comp-card-grid)
+══════════════════════════════════════ */
+.comp-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* Override competition-card from dashboard css */
+.comp-card-grid .competition-card {
+    border: 1px solid #e0eaf6;
+    border-top: none; /* handled by stripe */
+    border-radius: 14px;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(31, 115, 201, 0.06);
+    transition:
+        box-shadow 0.2s,
+        transform 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.comp-card-grid .competition-card:hover {
+    box-shadow: 0 10px 28px rgba(31, 115, 201, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Colored top stripe */
+.card-stripe {
+    height: 5px;
+    flex-shrink: 0;
+}
+
+.stripe-blue {
+    background: var(--blue);
+}
+.stripe-purple {
+    background: var(--purple);
+}
+.stripe-green {
+    background: var(--green);
+}
+.stripe-orange {
+    background: var(--orange);
+}
+
+/* Card body */
+.card-body-inner {
+    flex: 1;
+    padding: 18px 18px 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Top row: category pill + bookmark */
+.card-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.comp-card-grid .competition-card h3 {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 4px;
+}
+
+.card-org {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+/* Meta: team size + date */
+.card-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.card-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.meta-icon {
+    width: 13px;
+    height: 13px;
+    color: var(--muted);
+    flex-shrink: 0;
+}
+
+.meta-icon svg {
+    width: 13px !important;
+    height: 13px !important;
+}
+
+/* Daftar Sekarang button - push to bottom */
+.card-body-inner .btn {
+    margin-top: auto;
+    width: 100%;
+    justify-content: center;
+    height: 38px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue);
+    border-color: #cddcee;
+    background: #fff;
+    transition:
+        background 0.18s,
+        border-color 0.18s,
+        color 0.18s;
+}
+
+.card-body-inner .btn:hover {
+    background: var(--blue-soft);
+    border-color: var(--blue);
+}
+
+/* Bookmark button */
+.bookmark-btn {
+    border-radius: 7px;
+    border: 1px solid transparent;
+    transition:
+        background 0.15s,
+        border-color 0.15s;
+}
+
+.bookmark-btn:hover {
+    background: #fef9c3;
+    border-color: #fde68a;
+}
+
+.bookmark-btn.saved .bookmark-icon svg {
+    fill: #f59e0b;
+    stroke: #f59e0b;
+}
+
+.bookmark-icon {
+    width: 16px;
+    height: 16px;
+    color: var(--muted);
+}
+
+/* ── List view override ── */
+.comp-card-grid.list-view {
+    grid-template-columns: 1fr;
+}
+
+.comp-card-grid.list-view .competition-card {
+    flex-direction: row;
+    border-top: none;
+    border-left: 4px solid var(--blue);
+}
+
+.comp-card-grid.list-view .card-stripe {
+    display: none;
+}
+
+.comp-card-grid.list-view .card-body-inner {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 16px;
+}
+
+.comp-card-grid.list-view .competition-card.accent-purple {
+    border-left-color: var(--purple);
+}
+
+.comp-card-grid.list-view .card-body-inner .btn {
+    width: auto;
+    flex-shrink: 0;
+    padding: 0 20px;
+    margin-top: 0;
+}
+
+/* ── Load more ── */
+.load-more-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.load-more-wrap .btn-light {
+    min-width: 140px;
+    height: 38px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--muted);
+    transition:
+        background 0.18s,
+        color 0.18s;
+}
+
+.load-more-wrap .btn-light:hover {
+    background: var(--blue-soft);
+    color: var(--blue);
+    border-color: var(--blue);
+}
+
+/* ── Screen-reader only ── */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ── Count badge next to section title ── */
+.comp-count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-size: 10px;
+    font-weight: 800;
+    margin-left: 4px;
+}
+
+/* ── Empty state (no data from DB) ── */
+.comp-empty-state {
+    padding: 36px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    border: 2px dashed var(--line);
+    border-radius: 12px;
+    background: #f9fbff;
+}
+.comp-empty-state p {
+    margin: 0 0 6px;
+}
+.comp-empty-hint {
+    font-size: 12px;
+    color: #aab4c2;
+}
+
+/* ── Active card: dates row ── */
+.ac-dates {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--muted);
+}
+.ac-date-icon {
+    width: 13px;
+    height: 13px;
+    color: var(--muted);
+    flex-shrink: 0;
+}
+
+/* ── Registered button state ── */
+.btn-registered {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    height: 38px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    background: var(--green-soft);
+    color: #16a34a;
+    border: 1px solid #bbf7d0;
+    cursor: default;
+    margin-top: auto;
+    text-decoration: none;
+}
+.btn-reg-icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+/* ── Closed / deadline-passed button state ── */
+.btn-closed {
+    cursor: not-allowed !important;
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+/* ── Daftar form: make the button full-width like an <a> ── */
+.daftar-form {
+    display: block;
+    margin-top: auto;
+    width: 100%;
+}
+.daftar-form .btn {
+    width: 100%;
+    margin-top: 0;
+}
+
+/* ── Toast ── */
+.comp-toast {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 9999;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    min-width: 320px;
+    max-width: 440px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.14),
+        0 0 0 1px rgba(0, 0, 0, 0.06);
+    transform: translateY(20px);
+    opacity: 0;
+    transition:
+        transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 0.3s ease;
+}
+.comp-toast.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+.comp-toast--success {
+    border-left: 4px solid var(--green);
+}
+.comp-toast--error {
+    border-left: 4px solid var(--red);
+}
+
+.comp-toast__icon {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+.comp-toast__icon svg {
+    width: 20px;
+    height: 20px;
+}
+.comp-toast--success .comp-toast__icon {
+    background: #dcfce7;
+    color: #16a34a;
+}
+.comp-toast--error .comp-toast__icon {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.comp-toast__body {
+    flex: 1;
+    min-width: 0;
+}
+.comp-toast__title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #191c21;
+    margin-bottom: 3px;
+}
+.comp-toast__msg {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.5;
+}
+.comp-toast__close {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border: none;
+    background: none;
+    font-size: 18px;
+    color: #94a3b8;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition:
+        background 0.15s,
+        color 0.15s;
+    padding: 0;
+    line-height: 1;
+}
+.comp-toast__close:hover {
+    background: #f1f5f9;
+    color: #191c21;
+}
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+    .active-comp-grid,
+    .comp-card-grid {
+        grid-template-columns: 1fr;
+    }
+    .filter-bar {
+        flex-wrap: wrap;
+    }
+    .filter-search {
+        min-width: 100%;
+    }
+}

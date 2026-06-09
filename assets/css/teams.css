@@ -1,0 +1,986 @@
+/* ═══════════════════════════════════════════════════
+   teams.css  —  Halaman Mahasiswa → Teams
+   Extends dashboard_mahasiswa.css
+════════════════════════════════════════════════════ */
+
+/* ── 2-column shell (no right sidebar) ── */
+.dashboard-shell {
+    grid-template-columns: 224px minmax(0, 1fr);
+}
+
+/* ── Breadcrumb in topbar ── */
+.breadcrumb-link {
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 14px;
+    transition: color 0.15s;
+}
+.breadcrumb-link:hover {
+    color: var(--blue);
+}
+.breadcrumb-sep {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.topbar h1 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* ── Page header ── */
+.page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-top: 8px;
+}
+
+.page-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 6px;
+}
+
+.page-sub {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 480px;
+}
+
+.page-header .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+    height: 38px;
+    padding: 0 20px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 4px;
+    transition:
+        background 0.18s,
+        transform 0.18s;
+}
+.page-header .btn-primary:hover {
+    background: var(--blue-dark);
+    transform: translateY(-1px);
+}
+
+.btn-icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+/* ── Tabs + search row ── */
+.teams-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.team-tabs {
+    display: flex;
+    gap: 4px;
+}
+
+.team-tab {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    transition:
+        background 0.15s,
+        color 0.15s;
+    border: 1px solid transparent;
+}
+.team-tab:hover {
+    background: var(--blue-soft);
+    color: var(--blue);
+}
+.team-tab.active {
+    background: var(--blue-soft);
+    color: var(--blue);
+    border-color: #bfdbfe;
+    font-weight: 700;
+}
+
+/* Search bar */
+.team-search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.team-search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #fff;
+    transition:
+        border-color 0.18s,
+        box-shadow 0.18s;
+    min-width: 200px;
+}
+.team-search-box:focus-within {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(31, 115, 201, 0.1);
+}
+.team-search-box .search-icon {
+    width: 14px;
+    height: 14px;
+    color: var(--muted);
+}
+.team-search-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 12px;
+    color: var(--ink);
+    background: transparent;
+}
+.team-search-box input::placeholder {
+    color: #aab4c2;
+}
+
+.btn-search {
+    height: 36px;
+    padding: 0 18px;
+    border-radius: 9px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition:
+        background 0.15s,
+        transform 0.15s;
+}
+.btn-search:hover {
+    background: var(--blue-dark);
+    transform: translateY(-1px);
+}
+
+/* ── Invite Banner ── */
+.invite-banner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    flex-wrap: wrap;
+}
+
+.invite-avatar-wrap {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--blue-soft);
+    display: grid;
+    place-items: center;
+    color: var(--blue);
+}
+.invite-avatar-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.invite-text {
+    flex: 1;
+    min-width: 0;
+}
+.invite-text p {
+    font-size: 13px;
+    color: var(--ink);
+    font-weight: 500;
+    line-height: 1.5;
+}
+.invite-text strong {
+    color: var(--blue);
+}
+.invite-text small {
+    font-size: 11px;
+    color: var(--muted);
+    display: block;
+    margin-top: 2px;
+}
+
+.invite-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.btn-tolak {
+    height: 34px;
+    padding: 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        border-color 0.15s,
+        color 0.15s;
+}
+.btn-tolak:hover {
+    border-color: var(--red);
+    color: var(--red);
+}
+
+.btn-terima {
+    height: 34px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 8px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background 0.15s,
+        transform 0.15s;
+}
+.btn-terima:hover {
+    background: var(--blue-dark);
+    transform: translateY(-1px);
+}
+
+/* ── Team Card ── */
+.team-card {
+    background: #fff;
+    border: 1px solid #e0eaf6;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 14px rgba(31, 115, 201, 0.06);
+    margin-bottom: 20px;
+}
+
+/* Team header */
+.team-card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px 16px;
+    border-bottom: 1px solid var(--line);
+}
+
+.team-logo-wrap {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #1a6fe8, #2563eb);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(31, 115, 201, 0.25);
+}
+.team-logo-icon {
+    width: 26px;
+    height: 26px;
+    color: #fff;
+}
+
+.team-header-info {
+    flex: 1;
+    min-width: 0;
+}
+.team-name {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 6px;
+}
+
+.team-specialty-pill {
+    display: inline-flex;
+    padding: 4px 10px;
+    border-radius: 5px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+.team-comp-info {
+    text-align: right;
+    flex-shrink: 0;
+}
+.team-comp-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: block;
+    margin-bottom: 4px;
+}
+.team-comp-name {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--blue);
+    text-decoration: none;
+    transition: color 0.15s;
+}
+.team-comp-name:hover {
+    color: var(--blue-dark);
+    text-decoration: underline;
+}
+
+/* ── Team Body: 2 columns ── */
+.team-card-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 340px;
+}
+
+.team-col {
+    padding: 20px 22px;
+}
+
+.team-col-left {
+    border-right: 1px solid var(--line);
+}
+
+/* Column label */
+.col-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    margin-bottom: 16px;
+}
+.col-label-icon {
+    width: 14px;
+    height: 14px;
+    color: var(--muted);
+}
+
+/* ── Member items ── */
+.member-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    background: #fff;
+    transition:
+        box-shadow 0.18s,
+        border-color 0.18s;
+}
+.member-item:hover {
+    box-shadow: 0 4px 14px rgba(31, 115, 201, 0.08);
+    border-color: #bfdbfe;
+}
+
+.member-item-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.av-initials {
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+/* Override avatar-xs size */
+.avatar.avatar-xs {
+    width: 36px;
+    height: 36px;
+    font-size: 13px;
+    border-radius: 50%;
+}
+
+.member-item h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 2px;
+}
+
+.member-item p {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.member-icon {
+    width: 16px;
+    height: 16px;
+    color: var(--muted);
+}
+
+/* Tambah Anggota link */
+a.add-member,
+.add-member {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    height: 40px;
+    margin-top: 6px;
+    border: 2px dashed #c5d6ea;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+        border-color 0.18s,
+        color 0.18s,
+        background 0.18s;
+}
+a.add-member:hover,
+.add-member:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+    background: var(--blue-soft);
+}
+.add-member-icon {
+    width: 15px;
+    height: 15px;
+}
+
+/* ── TIMELINE (Progres Kompetisi) ── */
+.timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 24px;
+}
+
+.tl-item {
+    display: flex;
+    gap: 14px;
+    position: relative;
+}
+
+.tl-dot-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    width: 22px;
+}
+
+.tl-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.tl-dot.done {
+    background: var(--blue);
+    border: 2px solid var(--blue);
+}
+.tl-check-icon {
+    width: 12px;
+    height: 12px;
+    color: #fff;
+}
+
+.tl-dot.active {
+    background: #fff;
+    border: 2px solid var(--blue);
+}
+.tl-dot-inner {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--blue);
+}
+
+.tl-dot.pending {
+    background: #fff;
+    border: 2px solid var(--line);
+}
+
+/* Connector line */
+.tl-line {
+    flex: 1;
+    width: 2px;
+    background: var(--line);
+    margin: 2px 0;
+    min-height: 28px;
+}
+
+.tl-done .tl-line {
+    background: var(--blue);
+}
+.tl-active .tl-line {
+    background: var(--line);
+}
+
+/* Content */
+.tl-content {
+    flex: 1;
+    padding-bottom: 20px;
+    min-width: 0;
+}
+
+.tl-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 3px;
+}
+
+.tl-row strong {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.tl-row .text-blue {
+    color: var(--blue);
+}
+.tl-row .text-muted {
+    color: var(--muted);
+}
+
+.tl-content p {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* Pills inside timeline */
+.pill-verified {
+    background: #dcfce7;
+    color: #14532d;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+
+.pill-active {
+    background: #dbeafe;
+    color: var(--blue-dark, #1558c0);
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+
+/* ── Activity Log ── */
+.activity-log {
+    margin-top: 4px;
+}
+
+.activity-log .col-label {
+    margin-top: 4px;
+    margin-bottom: 12px;
+}
+
+.activity-entry {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-top: 1px solid #f1f5f9;
+    font-size: 12px;
+    color: var(--ink);
+    line-height: 1.5;
+}
+
+.activity-time {
+    flex-shrink: 0;
+    min-width: 70px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    padding-top: 1px;
+}
+
+.activity-desc strong {
+    font-weight: 700;
+}
+
+/* ── Tab count badge ── */
+.team-tab-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 800;
+    margin-left: 5px;
+    vertical-align: middle;
+}
+.team-tab.active .team-tab-count {
+    background: var(--blue-dark);
+}
+
+/* ── Pill variant: member (vs leader) ── */
+.team-pill-member {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+/* ── Self tag inline ── */
+.self-tag {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 5px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-size: 9px;
+    font-weight: 700;
+    vertical-align: middle;
+}
+
+/* ── Column empty hint ── */
+.team-col-empty {
+    font-size: 12px;
+    color: var(--muted);
+    padding: 12px 0;
+    text-align: center;
+}
+
+/* ── Team empty state (no teams) ── */
+.team-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 64px 24px;
+    border: 2px dashed var(--line);
+    border-radius: 16px;
+    background: #f9fbff;
+    text-align: center;
+    margin-bottom: 20px;
+}
+.team-empty-icon {
+    width: 48px;
+    height: 48px;
+    color: #c5d3e0;
+}
+.team-empty-state h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #4b5563;
+    margin: 0;
+}
+.team-empty-state p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+}
+
+/* ── Activity count badge in col-label ── */
+.activity-count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-size: 9px;
+    font-weight: 800;
+    margin-left: 4px;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+/* ── Activity empty state ── */
+.activity-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 32px 18px;
+    border: 1.5px dashed #dbe3ef;
+    border-radius: 12px;
+    background: #f9fbff;
+    text-align: center;
+    min-height: 240px;
+}
+
+.activity-empty-icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 116px;
+    height: 116px;
+    margin-bottom: 2px;
+    border-radius: 50%;
+    background: #eff6ff;
+    color: #bfdbfe;
+}
+
+.activity-empty-icon {
+    width: 108px;
+    height: 108px;
+    color: #c5d3e0;
+    flex-shrink: 0;
+}
+.activity-empty p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0;
+}
+.activity-empty-hint {
+    font-size: 11px;
+    color: #aab4c2;
+}
+
+/* ════════════════════════════════════════════
+   ACTIVITY TIMELINE  (kolom kanan team card)
+════════════════════════════════════════════ */
+.activity-timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 420px;
+    overflow-y: auto;
+    /* Subtle scrollbar */
+    scrollbar-width: thin;
+    scrollbar-color: #dbe3ef transparent;
+}
+.activity-timeline::-webkit-scrollbar {
+    width: 4px;
+}
+.activity-timeline::-webkit-scrollbar-thumb {
+    background: #dbe3ef;
+    border-radius: 99px;
+}
+
+/* Each timeline item */
+.atl-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    position: relative;
+}
+
+/* Dot + connector column */
+.atl-dot-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    width: 30px;
+}
+
+/* Avatar-style dot */
+.atl-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+    font-weight: 800;
+    color: #fff;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+}
+/* Reuse colour classes from dashboard */
+.atl-avatar.blue {
+    background: var(--blue);
+}
+.atl-avatar.purple {
+    background: #8b5cf6;
+}
+.atl-avatar.brown {
+    background: #b45309;
+}
+.atl-avatar.green {
+    background: #16a34a;
+}
+.atl-avatar.orange {
+    background: #d97706;
+}
+
+/* Vertical connector line between items */
+.atl-line {
+    width: 2px;
+    flex: 1;
+    min-height: 20px;
+    background: var(--line);
+    margin: 3px 0;
+}
+
+/* Content area */
+.atl-content {
+    flex: 1;
+    padding-bottom: 16px;
+    min-width: 0;
+}
+.atl-last .atl-content {
+    padding-bottom: 4px;
+}
+
+/* Top row: name + time */
+.atl-row-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 3px;
+    flex-wrap: wrap;
+}
+
+.atl-actor {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 130px;
+}
+
+.atl-time {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+    cursor: default;
+}
+
+/* Activity text */
+.atl-activity {
+    font-size: 12px;
+    color: #52627a;
+    line-height: 1.55;
+    word-break: break-word;
+}
+
+/* ── Screen-reader only ── */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 820px) {
+    .team-card-body {
+        grid-template-columns: 1fr;
+    }
+    .team-col-left {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+    }
+    .teams-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .team-search-wrap {
+        width: 100%;
+    }
+    .team-search-box {
+        min-width: unset;
+        flex: 1;
+    }
+    /* Activity empty state adjustment for tablet */
+    .activity-empty {
+        padding: 24px 14px;
+        min-height: 220px;
+    }
+    .activity-empty-icon-wrap {
+        width: 104px;
+        height: 104px;
+    }
+    .activity-empty-icon {
+        width: 96px;
+        height: 96px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Activity empty state adjustment for mobile */
+    .activity-empty {
+        padding: 20px 12px;
+        gap: 8px;
+        min-height: 190px;
+    }
+    .activity-empty-icon-wrap {
+        width: 84px;
+        height: 84px;
+        margin-bottom: 0;
+    }
+    .activity-empty-icon {
+        width: 76px;
+        height: 76px;
+    }
+    .activity-empty p {
+        font-size: 11px;
+    }
+    .activity-empty-hint {
+        font-size: 10px;
+    }
+}

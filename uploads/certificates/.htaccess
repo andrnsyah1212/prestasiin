@@ -1,0 +1,12 @@
+# Izinkan akses langsung ke gambar dan PDF (untuk ditampilkan ke user yang login)
+# Blokir eksekusi PHP di folder ini
+<FilesMatch "\.(php|php3|php4|php5|phtml|pl|cgi|sh)$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+# Hanya izinkan file gambar dan PDF
+<FilesMatch "\.(jpg|jpeg|png|gif|pdf)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>

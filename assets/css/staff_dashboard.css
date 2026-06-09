@@ -1,0 +1,329 @@
+/* =========================================================
+   PrestasiIn – Staff / Dosen Dashboard CSS
+   ========================================================= */
+
+:root {
+    --blue:       #0f6fc9;
+    --blue-soft:  #dbeafe;
+    --ink:        #0f172a;
+    --muted:      #64748b;
+    --line:       #dbe3ef;
+    --page:       #f5f7fb;
+    --card:       #ffffff;
+    --green:      #16a34a;
+    --red:        #ef4444;
+    --sidebar-w:  220px;
+}
+
+/* ── Reset ─────────────────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body   { font-family: 'Inter', Arial, sans-serif; background: var(--page); color: var(--ink); }
+a      { text-decoration: none; color: inherit; }
+button, input, textarea { font: inherit; }
+
+/* ── Shell (sidebar + main) ─────────────────────────────── */
+.staff-shell {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+}
+
+/* ── Sidebar ────────────────────────────────────────────── */
+.staff-sidebar {
+    width: var(--sidebar-w);
+    min-width: var(--sidebar-w);
+    flex-shrink: 0;           /* ← kunci: sidebar tidak menyusut */
+    background: #fff;
+    border-right: 1px solid var(--line);
+    padding: 22px 16px;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+/* ── Brand ──────────────────────────────────────────────── */
+.staff-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #0a5fb4;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 26px;
+    white-space: nowrap;
+}
+
+/* ── Icon helpers ───────────────────────────────────────── */
+.icon-svg { display: inline-grid; place-items: center; color: currentColor; line-height: 0; flex: 0 0 auto; }
+.icon-svg svg { width: 100%; height: 100%; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.brand-icon  { width: 22px; height: 22px; color: var(--blue); }
+.nav-icon    { width: 16px; height: 16px; flex-shrink: 0; }
+.footer-icon { width: 16px; height: 16px; }
+.top-icon    { position: relative; width: 22px; height: 22px; color: #475569; }
+.top-icon.has-dot::after {
+    content: "";
+    position: absolute;
+    right: -2px; top: -3px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #dc2626;
+    border: 2px solid #fff;
+}
+
+/* ── Profile block ──────────────────────────────────────── */
+.staff-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px;
+    border-radius: 9px;
+    background: #eef4ff;
+    margin-bottom: 26px;
+    min-width: 0;
+}
+.staff-profile > div { min-width: 0; overflow: hidden; }
+.staff-profile h3 { font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.staff-profile p  { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+.avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--blue);
+    color: #fff;
+    font-size: 12px; font-weight: 800;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.role-pill {
+    display: inline-flex;
+    margin-top: 6px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-size: 9px;
+    font-weight: 700;
+}
+
+/* ── Nav ────────────────────────────────────────────────── */
+.staff-nav { display: flex; flex-direction: column; gap: 4px; }
+.staff-nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 7px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background .15s, color .15s;
+}
+.staff-nav a.active,
+.staff-nav a:hover { background: var(--blue-soft); color: var(--blue); }
+
+.count-badge {
+    margin-left: auto;
+    min-width: 20px; height: 18px;
+    border-radius: 99px;
+    background: #645bff; color: #fff;
+    display: grid; place-items: center;
+    font-size: 9px;
+}
+
+/* ── Sidebar footer ─────────────────────────────────────── */
+.staff-footer {
+    margin-top: auto;
+    border-top: 1px solid #eef2f7;
+    padding-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.staff-footer a    { display: flex; align-items: center; gap: 9px; font-size: 12px; color: var(--muted); }
+.staff-footer .logout { color: #dc2626; }
+.staff-footer small   { font-size: 8px; color: #94a3b8; text-transform: uppercase; }
+
+/* ── Main area ──────────────────────────────────────────── */
+.staff-main {
+    flex: 1 1 0;
+    min-width: 0;          /* ← mencegah konten memaksa lebar */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* ── Topbar ─────────────────────────────────────────────── */
+.staff-topbar {
+    height: 58px;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 22px;
+    flex-shrink: 0;
+}
+.staff-topbar h1 { font-size: 16px; font-weight: 700; }
+.topbar-actions  { display: flex; align-items: center; gap: 13px; }
+
+/* ── Scrollable content ─────────────────────────────────── */
+.main-pad {
+    padding: 22px;
+    flex: 1;
+    overflow-y: auto;
+    min-width: 0;
+}
+
+/* ── Welcome banner ─────────────────────────────────────── */
+.welcome {
+    min-height: 90px;
+    padding: 26px;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #d9e9ff, #b8d3f8);
+    display: flex;
+    align-items: center;
+    margin-bottom: 24px;
+}
+.welcome h2 { font-size: 22px; font-weight: 800; }
+.welcome p  { margin-top: 6px; color: #475569; font-size: 13px; }
+
+/* ── Metric grid ────────────────────────────────────────── */
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.metric-card {
+    height: 78px;
+    background: #fff;
+    border: 1px solid #e3e8f0;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    box-shadow: 0 4px 14px rgba(15,23,42,.05);
+    min-width: 0;
+}
+.metric-icon         { width: 42px; height: 42px; border-radius: 8px; background: #eaf3ff; color: #1a73e8; padding: 10px; flex-shrink: 0; }
+.metric-icon.warning { background: #fff5df; color: #b7791f; }
+.metric-icon.success { background: #dcfce7; color: var(--green); }
+.metric-card strong  { font-size: 22px; font-weight: 800; }
+.metric-card p       { font-size: 11px; color: var(--muted); }
+
+/* ── Two-col section ────────────────────────────────────── */
+.two-col {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 290px;
+    gap: 20px;
+    align-items: start;
+}
+.section-title   { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.section-title h2{ font-size: 16px; font-weight: 700; }
+.section-title a { font-size: 11px; color: var(--blue); font-weight: 700; }
+
+/* ── Team cards ─────────────────────────────────────────── */
+.team-card {
+    background: #fff;
+    border: 1px solid #e3e8f0;
+    border-radius: 11px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 14px rgba(15,23,42,.05);
+}
+.team-head   { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.team-head h3{ font-size: 16px; font-weight: 700; }
+.team-head p { color: var(--muted); font-size: 12px; margin-top: 3px; }
+
+.status      { height: 22px; padding: 0 10px; border-radius: 99px; background: var(--blue-soft); color: #1e4f9c; font-size: 11px; font-weight: 800; display: flex; align-items: center; white-space: nowrap; flex-shrink: 0; }
+.status.done { background: #dcfce7; color: var(--green); }
+
+.mini-avatars { display: flex; margin-top: 14px; }
+.mini-avatars span {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    background: var(--blue-soft); color: var(--blue);
+    margin-right: -7px;
+    display: grid; place-items: center;
+    font-size: 9px; font-weight: 800;
+}
+.mini-avatars img { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; object-fit: cover; margin-right: -7px; }
+
+.progress-row  { display: grid; grid-template-columns: 1fr 34px; gap: 10px; align-items: center; margin-top: -14px; margin-left: 76px; }
+.progress      { height: 7px; border-radius: 99px; background: #dce9fb; overflow: hidden; }
+.progress span { display: block; height: 100%; border-radius: 99px; background: #0b66c3; }
+.progress.green span { background: #0a8a3a; }
+.progress-row small  { font-size: 11px; color: var(--muted); }
+
+/* ── Approval panel ─────────────────────────────────────── */
+.approval-panel {
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid #e3e8f0;
+    overflow: hidden;
+}
+.approval-card          { padding: 14px; border-bottom: 1px solid #edf2f7; }
+.approval-card h3       { font-size: 13px; font-weight: 700; }
+.approval-card p        { font-size: 10px; color: var(--muted); margin-top: 2px; }
+.approval-meta          { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.doc-chip               { display: inline-flex; margin-top: 6px; padding: 4px 8px; border-radius: 5px; background: #e8f1ff; color: #1d4f91; font-size: 10px; font-weight: 600; }
+.approval-actions       { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.btn-blue, .btn-red, .btn-light { height: 30px; border: 0; border-radius: 6px; font-size: 11px; font-weight: 800; cursor: pointer; transition: opacity .15s; }
+.btn-blue  { background: #1a73e8; color: #fff; }
+.btn-red   { background: #e8f0ff; color: #dc2626; }
+.btn-light { background: #e8f0ff; color: var(--blue); }
+.btn-blue:hover, .btn-red:hover, .btn-light:hover { opacity: .85; }
+.panel-more { display: block; text-align: center; background: #dceafe; color: var(--blue); padding: 11px; font-size: 11px; font-weight: 800; }
+
+/* =========================================================
+   Responsive — split screen & narrow windows
+   ========================================================= */
+
+/* Layar 960px ke bawah: sidebar jadi lebih kecil */
+@media (max-width: 960px) {
+    :root { --sidebar-w: 190px; }
+
+    .metric-grid { gap: 12px; }
+    .metric-card { padding: 12px; gap: 12px; }
+    .metric-card strong { font-size: 20px; }
+
+    .two-col { grid-template-columns: minmax(0,1fr) 260px; gap: 14px; }
+}
+
+/* Layar 760px ke bawah: layout vertikal (sidebar atas) */
+@media (max-width: 760px) {
+    .staff-shell { flex-direction: column; }
+
+    .staff-sidebar {
+        width: 100%;
+        min-width: unset;
+        height: auto;
+        position: relative;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        padding: 12px 16px;
+        gap: 12px;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .staff-brand    { margin-bottom: 0; }
+    .staff-profile  { margin-bottom: 0; flex: 0; }
+    .staff-nav      { flex-direction: row; flex-wrap: wrap; gap: 4px; flex: 1; }
+    .staff-nav a    { padding: 7px 10px; font-size: 12px; }
+    .staff-footer   { margin-top: 0; border-top: none; padding-top: 0; flex-direction: row; }
+
+    .metric-grid { grid-template-columns: 1fr; }
+    .two-col     { grid-template-columns: 1fr; }
+}
